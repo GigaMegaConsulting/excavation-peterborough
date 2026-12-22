@@ -1,0 +1,36 @@
+[
+  {
+    "filename": "main.png",
+    "size": "1536x1024",
+    "prompt": "Professional photograph of a mid-size tracked excavator digging a house foundation on a residential lot in rural Ontario, bucket lifting brown soil, neat excavation with level bottom, stockpile of topsoil beside it, mixed maple and pine trees in the background, soft morning light, operator only as a distant silhouette inside the cab, no text, no logos, no watermarks, natural colours, shallow depth of field",
+    "role": "hero"
+  },
+  {
+    "filename": "service-1.png",
+    "size": "1024x1024",
+    "prompt": "Professional photograph of a freshly dug rectangular basement excavation for a new house, clean vertical cut walls, level floor, a tracked excavator parked at the edge, wooden survey stakes with string lines, residential street in soft focus behind, overcast natural light, no people in close-up, no text, no logos, no watermarks",
+    "role": "service",
+    "serviceTitle": "Excavation résidentielle"
+  },
+  {
+    "filename": "service-2.png",
+    "size": "1024x1024",
+    "prompt": "Professional photograph of an open trench along the concrete foundation wall of an older brick house, new perforated drain pipe laid on clear crushed stone at the footing, black waterproofing membrane on the wall, a compact excavator in the background, natural daylight, no faces, no text, no logos, no watermarks",
+    "role": "service",
+    "serviceTitle": "Drainage de fondation et drain français"
+  },
+  {
+    "filename": "service-3.png",
+    "size": "1024x1024",
+    "prompt": "Professional photograph of a concrete septic tank being lowered by an excavator into a prepared excavation on a rural lot, sand bedding and white distribution pipes laid out nearby, trees and a lake glimpsed in the distance, natural afternoon light, workers only seen from behind at a distance, no text, no logos, no watermarks",
+    "role": "service",
+    "serviceTitle": "Fosses septiques, conduites d'eau et d'égout"
+  },
+  {
+    "filename": "service-4.png",
+    "size": "1024x1024",
+    "prompt": "Professional photograph of a bulldozer and a compact excavator grading a cleared rural building lot, fresh gravel driveway base with a new culvert at the roadside ditch, pile of stumps and brush to one side, late summer light, no people in close-up, no text, no logos, no watermarks",
+    "role": "service",
+    "serviceTitle": "Nivellement, défrichage, entrées et démolition"
+  }
+]
