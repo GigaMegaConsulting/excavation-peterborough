@@ -31,10 +31,15 @@ const brandEn = () => siteConfig.en?.brandName || siteConfig.city;
 export function voicemailTwiml(): string {
   const greetingFr = `Bonjour, vous avez bien rejoint ${brandFr()}. Après le bip, laissez votre nom, votre numéro de téléphone, votre adresse et la nature de votre demande.`;
   const greetingEn = `Hello, you have reached ${brandEn()}. After the beep, please leave your name, phone number, address, and what you need.`;
+  const sayFr = (t: string) => `  <Say voice="Polly.Chantal" language="fr-CA">${escapeXml(t)}</Say>`;
+  const sayEn = (t: string) => `  <Say voice="Polly.Joanna" language="en-US">${escapeXml(t)}</Say>`;
+  // Primary language first. The closing line promises a follow-up, not a
+  // phone call: the automatic reply is a text with a local business to call.
+  const enFirst = siteConfig.primaryLang === "en";
+  const pair = (fr: string, en: string) => (enFirst ? [sayEn(en), sayFr(fr)] : [sayFr(fr), sayEn(en)]).join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>
 <Response>
-  <Say voice="Polly.Chantal" language="fr-CA">${escapeXml(greetingFr)}</Say>
-  <Say voice="Polly.Joanna" language="en-US">${escapeXml(greetingEn)}</Say>
+${pair(greetingFr, greetingEn)}
   <Record
     action="/api/voice/recorded"
     method="POST"
@@ -45,8 +50,7 @@ export function voicemailTwiml(): string {
     finishOnKey="*"
     playBeep="true"
   />
-  <Say voice="Polly.Chantal" language="fr-CA">Merci, nous vous rappellerons sous peu.</Say>
-  <Say voice="Polly.Joanna" language="en-US">Thanks, we will get back to you shortly.</Say>
+${pair("Merci. Nous donnons suite à votre demande sous peu, par texto si vous appelez d'un cellulaire.", "Thank you. We will follow up on your request shortly, by text if you are calling from a cell phone.")}
   <Hangup/>
 </Response>`;
 }
