@@ -66,27 +66,21 @@ export interface SiteConfig {
 
 export const siteConfig: SiteConfig = {
   "referral": {
-    "name": "__REFERRAL_NAME__",
-    "phone": "__REFERRAL_PHONE__",
-    "url": ""
+    "name": "Cutting Edge Excavation",
+    "phone": "705-875-2127",
+    "url": "cuttingedgekawartha.ca"
   },
   "niche": "excavation",
   "city": "Peterborough",
   "state": "ON",
   "domain": "peterboroughexcavation.com",
-  "phone": "+1-XXX-XXX-XXXX",
-  "phoneDisplay": "(XXX) XXX-XXXX",
+  "phone": "+12494942198",
+  "phoneDisplay": "(249) 494-2198",
   "email": "info@peterboroughexcavation.com",
   "address": "Peterborough, ON",
   "primaryLang": "en",
   "secondaryLang": "fr",
-  "heroImage": "/hero/main.png",
-  "serviceImages": [
-    "/hero/service-1.png",
-    "/hero/service-2.png",
-    "/hero/service-3.png",
-    "/hero/service-4.png"
-  ],
+  "serviceImages": [],
   "locationNames": [
     "Lakefield",
     "Bridgenorth",
