@@ -80,7 +80,13 @@ export const siteConfig: SiteConfig = {
   "address": "Peterborough, ON",
   "primaryLang": "en",
   "secondaryLang": "fr",
-  "serviceImages": [],
+  "heroImage": "/hero/excavation-peterborough.webp",
+  "serviceImages": [
+    "/hero/residential-excavation-peterborough.webp",
+    "/hero/foundation-drainage-weeping-tile-peterborough.webp",
+    "/hero/septic-water-sewer-trenching-peterborough.webp",
+    "/hero/grading-clearing-driveways-demolition-peterborough.webp"
+  ],
   "locationNames": [
     "Lakefield",
     "Bridgenorth",
