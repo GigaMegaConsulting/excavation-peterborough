@@ -10,11 +10,17 @@ import { smsReply } from "@/lib/reply";
 
 export const runtime = "nodejs";
 
+// The site's main language is spoken first, and the text that follows is in
+// that language too: a voicemail tells us nothing about the caller's language
+// at this point, so an English-first site must not answer in French.
 function twiml(): string {
+  const fr = `<Say voice="Polly.Chantal" language="fr-CA">Merci, un texto avec les prochaines étapes vous est envoyé à l'instant.</Say>`;
+  const en = `<Say voice="Polly.Joanna" language="en-US">Thanks, a text with next steps is on its way to you now.</Say>`;
+  const [first, second] = siteConfig.primaryLang === "en" ? [en, fr] : [fr, en];
   return `<?xml version="1.0" encoding="UTF-8"?>
 <Response>
-  <Say voice="Polly.Chantal" language="fr-CA">Merci, un texto avec les prochaines étapes vous est envoyé à l'instant.</Say>
-  <Say voice="Polly.Joanna" language="en-US">Thanks, a text with next steps is on its way to you now.</Say>
+  ${first}
+  ${second}
   <Hangup/>
 </Response>`;
 }
@@ -31,7 +37,7 @@ export async function POST(req: Request) {
   if (/^\+\d{8,15}$/.test(from)) {
     const prior = await outboundBodiesTo(siteConfig.phone, from);
     const stage = prior.some((b) => /partenaire|partner/i.test(b)) ? "followup" : "handoff";
-    const r = await sendSms({ from: siteConfig.phone, to: from, body: smsReply("fr", stage) });
+    const r = await sendSms({ from: siteConfig.phone, to: from, body: smsReply(siteConfig.primaryLang, stage) });
     if (!r.ok) console.error("[voice/recorded] sms failed:", r.error);
   }
   return xml(twiml());

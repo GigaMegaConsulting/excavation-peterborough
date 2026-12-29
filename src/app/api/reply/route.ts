@@ -16,7 +16,7 @@ export async function POST(req: Request) {
   try { body = await req.json(); } catch { return NextResponse.json({ error: "invalid json" }, { status: 400 }); }
   const to = (body.to || "").trim();
   const stage: Stage = body.stage === "followup" ? "followup" : "handoff";
-  const lang: Lang = body.lang === "en" ? "en" : "fr";
+  const lang: Lang = body.lang === "en" || body.lang === "fr" ? body.lang : siteConfig.primaryLang;
   const text = smsReply(lang, stage);
   if (body.preview) return NextResponse.json({ ok: true, preview: true, text });
   if (!/^\+\d{8,15}$/.test(to)) return NextResponse.json({ error: "bad 'to'" }, { status: 400 });
