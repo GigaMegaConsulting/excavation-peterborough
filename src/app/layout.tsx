@@ -113,7 +113,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 __html: `window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-gtag('config', '${gaId}', { anonymize_ip: true });`,
+gtag('config', '${gaId}', { anonymize_ip: true });
+document.addEventListener('click', function (e) {
+  var a = e.target && e.target.closest ? e.target.closest('a[href^="tel:"]') : null;
+  if (a) gtag('event', 'click_to_call', { link_location: location.pathname });
+});`,
               }}
             />
           </>

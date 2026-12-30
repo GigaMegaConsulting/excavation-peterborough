@@ -53,6 +53,8 @@ export function QuoteForm({ lang, source, variant = "stacked" }: Props) {
       }
       form.reset();
       setStatus("success");
+      // Analytics: one "generate_lead" event per request sent (no personal data).
+      (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.("event", "generate_lead", { form_source: source, form_lang: lang });
     } catch (err) {
       setErrorMessage(err instanceof Error ? err.message : "Network error");
       setStatus("error");
