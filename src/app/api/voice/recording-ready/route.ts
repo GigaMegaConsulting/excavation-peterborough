@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { siteConfig } from "@/lib/site.config";
-import { parseTwilioForm, fetchRecordingMp3, sendSms, callerOf } from "@/lib/twilio";
+import { parseTwilioForm, fetchRecordingMp3, sendSms, callerOf, noSpeech } from "@/lib/twilio";
 import { transcribe } from "@/lib/transcribe";
 import { brevoSend, esc, TO_EMAIL_DEFAULT } from "@/lib/brevo";
 import { partner } from "@/lib/reply";
@@ -32,6 +32,13 @@ export async function POST(req: Request) {
   if (sid) {
     const audio = await fetchRecordingMp3(sid);
     if (audio) transcript = await transcribe(audio);
+  }
+
+  // Short recording with no words: an automated call. No email to the owner,
+  // nothing forwarded to a partner. The daily audit still logs it as not a lead.
+  if (transcript && noSpeech(transcript.text) && Number(p.RecordingDuration || 0) <= 8) {
+    console.log("[voice/recording-ready] no speech, owner not notified:", sid, fromLabel);
+    return new NextResponse("ok");
   }
 
   const record = JSON.stringify({

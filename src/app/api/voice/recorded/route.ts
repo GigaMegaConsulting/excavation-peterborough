@@ -34,7 +34,12 @@ export async function POST(req: Request) {
     console.error("[voice/recorded] failed to parse body", err);
   }
   const from = p.From || "";
-  if (/^\+\d{8,15}$/.test(from)) {
+  // A few seconds of recording from a number outside Canada is an automated
+  // call: no text is sent (it would not be delivered anyway).
+  const country = p.FromCountry || p.CallerCountry || "";
+  const automated = country !== "" && country !== "CA" && Number(p.RecordingDuration || 0) <= 6;
+  if (automated) console.log("[voice/recorded] short call from outside Canada, no text sent:", from);
+  if (!automated && /^\+\d{8,15}$/.test(from)) {
     const prior = await outboundBodiesTo(siteConfig.phone, from);
     const stage = prior.some((b) => /partenaire|partner/i.test(b)) ? "followup" : "handoff";
     const r = await sendSms({ from: siteConfig.phone, to: from, body: smsReply(siteConfig.primaryLang, stage) });

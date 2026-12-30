@@ -72,3 +72,12 @@ export async function parseTwilioForm(req: Request): Promise<Record<string, stri
   for (const [k, v] of form.entries()) out[k] = String(v);
   return out;
 }
+
+// A voicemail with no words in it. Automated callers leave a few seconds of
+// silence or noise, which the transcriber returns as "" or a tag like [laughs].
+// No transcript at all means we cannot tell, so it counts as a real message.
+export function noSpeech(text: string | null | undefined): boolean {
+  if (text == null) return false;
+  const letters = text.replace(/\[[^\]]*\]|\([^)]*\)/g, " ").replace(/[^\p{L}\p{N}]/gu, "");
+  return letters.length < 3;
+}
