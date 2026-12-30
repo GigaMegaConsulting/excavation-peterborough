@@ -49,6 +49,7 @@ export interface SiteConfig {
   handoffTip?: { fr?: string; en?: string };
   niche: string;
   city: string;
+  geo?: { lat: number; lng: number };
   state: string;
   domain: string;
   phone: string;
@@ -72,6 +73,7 @@ export const siteConfig: SiteConfig = {
   },
   "niche": "excavation",
   "city": "Peterborough",
+  "geo": { "lat": 44.3091, "lng": -78.3197 },
   "state": "ON",
   "domain": "peterboroughexcavation.com",
   "phone": "+12494942198",

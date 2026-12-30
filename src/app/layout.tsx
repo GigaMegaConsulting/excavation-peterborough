@@ -33,7 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   // the Google local pack (the map-card on top of SERP) than a bare
   // LocalBusiness type.
   //
-  // City coordinates: Gatineau city centre (45.4765, -75.7013).
+  // City coordinates come from siteConfig.geo (town centre); left out when not set.
   const ldJson = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
@@ -50,11 +50,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       addressRegion: siteConfig.state,
       addressCountry: "CA",
     },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: 45.4765,
-      longitude: -75.7013,
-    },
+    geo: siteConfig.geo
+      ? {
+          "@type": "GeoCoordinates",
+          latitude: siteConfig.geo.lat,
+          longitude: siteConfig.geo.lng,
+        }
+      : undefined,
     areaServed: siteConfig.locationNames.map(name => ({
       "@type": "City",
       name,
